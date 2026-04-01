@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Open+Sans:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a3a5e;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .poster {
+    width: 595px;
+    min-height: 842px;
+    background: #1a3a6e;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Open Sans', sans-serif;
+    color: #ffffff;
+  }
+
+  /* Background decorative circles */
+  .poster::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(21, 101, 192, 0.08);
+    top: -80px;
+    right: -100px;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(100, 181, 246, 0.06);
+    bottom: 200px;
+    left: -60px;
+  }
+
+  .decor-circle-1 {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(100, 181, 246, 0.05);
+    top: 400px;
+    right: -40px;
+  }
+  .decor-circle-2 {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(21, 101, 192, 0.06);
+    bottom: 50px;
+    right: 100px;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a3a6e 0%, #1d3a70 50%, #1a3a6e 100%);
+    padding: 28px 30px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 14px;
+  }
+
+  .logo-placeholder {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px dashed rgba(144, 202, 249, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: rgba(144, 202, 249, 0.6);
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .dept-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .presents {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 11px;
+    color: #90caf9;
+  }
+
+  /* Title Section */
+  .title-section {
+    text-align: center;
+    padding: 22px 30px 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .main-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: #64b5f6;
+    margin: 0 auto 10px;
+    border-radius: 2px;
+  }
+
+  .subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #64b5f6;
+    letter-spacing: 3px;
+  }
+
+  /* Details Section */
+  .details {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 14px 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .detail-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(100, 181, 246, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .detail-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: #e0e0e0;
+  }
+
+  /* Speaker Section */
+  .speaker-section {
+    margin: 14px 24px;
+    border: 1px solid rgba(100, 181, 246, 0.25);
+    border-radius: 10px;
+    padding: 16px 20px;
+    position: relative;
+    z-index: 1;
+    background: rgba(13, 42, 92, 0.5);
+    text-align: center;
+  }
+
+  .speaker-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    color: #64b5f6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .speaker-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .speaker-role {
+    font-size: 11px;
+    color: #90caf9;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .speaker-bio {
+    font-size: 10px;
+    color: #b0bec5;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tag {
+    background: rgba(100, 181, 246, 0.15);
+    border: 1px solid rgba(100, 181, 246, 0.3);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 9px;
+    font-weight: 600;
+    color: #64b5f6;
+  }
+
+  /* Agenda Section */
+  .agenda-section {
+    padding: 14px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .agenda-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    color: #64b5f6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  .agenda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .session-card {
+    background: rgba(13, 42, 92, 0.4);
+    border-left: 3px solid #1565c0;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 10px;
+  }
+
+  .session-time {
+    font-size: 9px;
+    font-weight: 700;
+    color: #64b5f6;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .session-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 2px 0 1px;
+  }
+
+  .session-desc {
+    font-size: 8.5px;
+    color: #90a4ae;
+    line-height: 1.3;
+  }
+
+  /* Footer */
+  .footer {
+    background: linear-gradient(135deg, #122a55 0%, #1a3a6e 100%);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(100, 181, 246, 0.15);
+  }
+
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer-dept {
+    font-size: 8.5px;
+    color: #78909c;
+    font-weight: 600;
+  }
+
+  .footer-badge {
+    background: rgba(21, 101, 192, 0.3);
+    border: 1px solid rgba(100, 181, 246, 0.2);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 8px;
+    font-weight: 700;
+    color: #64b5f6;
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .footer-right {
+    font-size: 9px;
+    color: #90caf9;
+    text-align: right;
+    max-width: 200px;
+    line-height: 1.3;
+  }
+
+  .info-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(100, 181, 246, 0.2);
+    position: relative;
+    z-index: 1;
+  }
+
+  .info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .info-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 9px;
+    color: #c93e3c;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .info-text {
+    font-size: 8.5px;
+    color: #e0e0e0;
+    font-weight: 600;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .info-row {
+    display: flex;
+    gap: 16px;
+  }
+
+  .qr-register {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .qr-box {
+    width: 70px;
+    height: 70px;
+    background: #ffffff;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .qr-space {
+    width: 80px;
+    height: 80px;
+    border: 2px dashed rgba(144, 202, 249, 0.5);
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .qr-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: #ffffff;
+    letter-spacing: 2px;
+  }
+
+  .qr-sub {
+    font-size: 10px;
+    color: #90caf9;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      padding: 0;
+      background: #2a3a5e !important;
+    }
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+<div class="poster">
+  <div class="decor-circle-1"></div>
+  <div class="decor-circle-2"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div style="height: 70px;"></div>
+    <div class="dept-name">Department of Computer Science & Technology</div>
+    <div class="presents">Presents</div>
+  </div>
+
+  <!-- TITLE -->
+  <div class="title-section">
+    <div class="main-title">Startup &<br>Entrepreneurship<br>Workshop</div>
+    <div class="divider"></div>
+    <div class="subtitle">BUILD. LAUNCH. SCALE.</div>
+  </div>
+
+  <!-- DETAILS -->
+  <div class="details">
+    <div class="detail-item">
+      <div class="detail-icon">📅</div>
+      <div class="detail-text">Thursday,<br>26 March 2026</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-icon">📍</div>
+      <div class="detail-text">Lecture<br>Hall 3</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-icon">⏰</div>
+      <div class="detail-text">11:00 AM<br>Onwards</div>
+    </div>
+  </div>
+
+  <!-- SPEAKER -->
+  <div class="speaker-section">
+    <div class="speaker-label">✦ Featured Speaker</div>
+    <div class="speaker-name">Pratik R. Belavanki</div>
+    <div class="speaker-role">Founder, Sri Raghavendra Financial Consultancy (SRFC)</div>
+    <div class="speaker-bio">An accomplished entrepreneur and financial strategist with deep expertise in guiding startups through early-stage funding, regulatory compliance, and sustainable growth strategies.</div>
+    <div class="tags">
+      <span class="tag">Taxation</span>
+      <span class="tag">Investment Banking</span>
+      <span class="tag">Financial Strategy</span>
+    </div>
+  </div>
+
+
+<!-- INFO SECTION -->
+  <div class="info-section">
+    <div class="info-col">
+      <div class="info-heading">PATRONS:</div>
+      <div class="info-text">DR. B.S. SATYANARAYANA, VICE CHANCELLOR, DSU</div>
+      <div class="info-text">DR. PRAKASH S, PRO-VICE CHANCELLOR, DSU</div>
+      <div class="info-text">R JANARDHAN, PRO-VICE CHANCELLOR, DSU</div>
+      <div class="info-text">DR. PUTTAMADAPPA C, REGISTRAR, DSU</div>
+      <div class="info-text">DR. UDAYA KUMAR REDDY K R. DEAN- SOE, DSU</div>
+    </div>
+    <div class="info-col">
+      <div class="info-heading">CONVENERS:</div>
+      <div class="info-text">DR M SHAHINA PARVEEN PROFESSOR</div>
+      <div class="info-text">& CHAIRPERSON CST</div>
+      <br>
+      <div class="info-heading">FACULTY ORGANISERS:</div>
+      <div class="info-text">DR. SUDHA D ASSOCIATE PROFESSOR CST</div>
+      <div class="info-text">DR. SANTHOSH KUMAR J ASSOCIATE PROFESSOR CST</div>
+      <div class="info-text">DR. ARUNA KUMAR, ASSISTANT PROFESSOR, DEPT. OF CST — DSU</div>
+    </div>
+    <div class="info-col">
+      <div class="info-heading">STUDENT COORDINATORS:</div>
+      <div class="info-row">
+        <div>
+          <div class="info-text">ISHAAN</div>
+          <div class="info-text">9078756856</div>
+        </div>
+        <div>
+          <div class="info-text">AGRIM</div>
+          <div class="info-text">8087861289</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- FOOTER -->
+  <div class="footer">
+    <div class="qr-register">
+      <div class="qr-space"></div>
+      <div class="qr-text">
+        <div class="qr-label">SCAN QR TO REGISTER</div>
+        <div class="qr-sub">Limited seats available</div>
+      </div>
+    </div>
+  </div>
+</div>
+<button onclick="exportJPG()" style="
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1565c0;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 9999;
+">⬇ Export as JPG</button>
+
+<script>
+  function exportJPG() {
+    const poster = document.querySelector('.poster');
+    html2canvas(poster, {
+      scale: 3,
+      useCORS: true,
+      backgroundColor: null
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'workshop-poster.jpg';
+      link.href = canvas.toDataURL('image/jpeg', 1.0);
+      link.click();
+    });
+  }
+</script>
+</body>
+</html>
